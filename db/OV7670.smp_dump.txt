@@ -1,9 +1,37 @@
 
+State Machine - |top_module|debounce_explicit:m5|state_reg
+Name state_reg.delay1 state_reg.one state_reg.delay0 state_reg.idle 
+state_reg.idle 0 0 0 0 
+state_reg.delay0 0 0 1 1 
+state_reg.one 0 1 0 1 
+state_reg.delay1 1 0 0 1 
+
+State Machine - |top_module|debounce_explicit:m4|state_reg
+Name state_reg.delay1 state_reg.one state_reg.delay0 state_reg.idle 
+state_reg.idle 0 0 0 0 
+state_reg.delay0 0 0 1 1 
+state_reg.one 0 1 0 1 
+state_reg.delay1 1 0 0 1 
+
+State Machine - |top_module|debounce_explicit:m3|state_reg
+Name state_reg.delay1 state_reg.one state_reg.delay0 state_reg.idle 
+state_reg.idle 0 0 0 0 
+state_reg.delay0 0 0 1 1 
+state_reg.one 0 1 0 1 
+state_reg.delay1 1 0 0 1 
+
 State Machine - |top_module|vga_interface:m2|state_q
 Name state_q.delay state_q.display state_q.idle 
 state_q.delay 0 0 0 
 state_q.idle 1 0 1 
 state_q.display 1 1 0 
+
+State Machine - |top_module|sdram_interface:m1|op_q
+Name op_q.OP_READ op_q.OP_SOBEL op_q.OP_RAW op_q.OP_NONE 
+op_q.OP_NONE 0 0 0 0 
+op_q.OP_RAW 0 0 1 1 
+op_q.OP_SOBEL 0 1 0 1 
+op_q.OP_READ 1 0 0 1 
 
 State Machine - |top_module|sdram_interface:m1|sdram_controller:m0|nxt_q
 Name nxt_q.write_precharge nxt_q.write_cmd nxt_q.read_data nxt_q.read_cmd nxt_q.refresh nxt_q.idle nxt_q.load_mode_reg nxt_q.refresh_2 nxt_q.refresh_1 nxt_q.precharge_init nxt_q.start 

@@ -7,6 +7,7 @@
 	input wire rd_en,
 	output wire[9:0] data_count_r,
 	output wire[15:0] dout,
+	output reg frame_toggle,
 	//camera pinouts
 	input wire cmos_pclk,cmos_href,cmos_vsync,
 	input wire[7:0] cmos_db,
@@ -57,6 +58,7 @@
 	 reg byte_phase_q=0;
 	 reg wr_en_q=0;
 	 reg capture_enable_pclk_1=0,capture_enable_pclk_2=0;
+	 reg cmos_vsync_q=0;
 	 wire full;
 	 wire key0_tick,key1_tick,key2_tick,key3_tick;
 	 wire capture_enable_pclk;
@@ -151,8 +153,8 @@
 	 message[77]= 16'h69_06; //gain of RGB(manually adjusted)
   end
 	 
-	 //register operations
-	 always @(posedge clk_100,negedge rst_n) begin
+	 //Run the SCCB/control FSM on the stable base clock; only the FIFO read side stays in the SDRAM domain.
+	 always @(posedge clk,negedge rst_n) begin
 		if(!rst_n) begin
 			state_q<=0;
 			led_q<=0;
@@ -333,11 +335,16 @@
 			wr_en_q<=0;
 			capture_enable_pclk_1<=0;
 			capture_enable_pclk_2<=0;
+			cmos_vsync_q<=0;
+			frame_toggle<=1'b0;
 		end
 		else begin
 			capture_enable_pclk_1<=capture_enable_q;
 			capture_enable_pclk_2<=capture_enable_pclk_1;
+			cmos_vsync_q<=cmos_vsync;
 			wr_en_q<=0;
+			if(capture_enable_pclk && cmos_vsync && !cmos_vsync_q)
+				frame_toggle<=!frame_toggle;
 			if(!capture_enable_pclk || cmos_vsync) begin
 				byte_phase_q<=0;
 			end
@@ -369,7 +376,7 @@
 	 //module instantiations
 	 i2c_top #(.freq(100_000)) m0
 	(
-		.clk(clk_100),
+		.clk(clk),
 		.rst_n(rst_n),
 		.start(start),
 		.stop(stop),
@@ -428,7 +435,7 @@
 	
 	debounce_explicit m3
 	(
-		.clk(clk_100),
+		.clk(clk),
 		.rst_n(rst_n),
 		.sw({!key[0]}),
 		.db_level(),
@@ -437,7 +444,7 @@
 	 
 	debounce_explicit m4
 	(
-		.clk(clk_100),
+		.clk(clk),
 		.rst_n(rst_n),
 		.sw({!key[1]}),
 		.db_level(),
@@ -446,7 +453,7 @@
 	 
 	 debounce_explicit m5
 	(
-		.clk(clk_100),
+		.clk(clk),
 		.rst_n(rst_n),
 		.sw({!key[2]}),
 		.db_level(),
@@ -455,7 +462,7 @@
 	 
 	 debounce_explicit m6
 	(
-		.clk(clk_100),
+		.clk(clk),
 		.rst_n(rst_n),
 		.sw({!key[3]}),
 		.db_level(),

@@ -4,19 +4,11 @@
 			"name" : "Top",
 			"pins" : [
 				{
-					"name" : "led[0]",
-					"strict" : false
-				},
-				{
 					"name" : "led[1]",
 					"strict" : false
 				},
 				{
 					"name" : "led[2]",
-					"strict" : false
-				},
-				{
-					"name" : "led[3]",
 					"strict" : false
 				},
 				{
@@ -81,10 +73,6 @@
 				},
 				{
 					"name" : "sdram_addr[10]",
-					"strict" : false
-				},
-				{
-					"name" : "sdram_addr[11]",
 					"strict" : false
 				},
 				{
@@ -188,15 +176,11 @@
 					"strict" : false
 				},
 				{
+					"name" : "clk",
+					"strict" : false
+				},
+				{
 					"name" : "rst_n",
-					"strict" : false
-				},
-				{
-					"name" : "key[2]",
-					"strict" : false
-				},
-				{
-					"name" : "key[0]",
 					"strict" : false
 				},
 				{
@@ -204,11 +188,23 @@
 					"strict" : false
 				},
 				{
-					"name" : "key[3]",
+					"name" : "key[0]",
+					"strict" : false
+				},
+				{
+					"name" : "key[2]",
 					"strict" : false
 				},
 				{
 					"name" : "cmos_pclk",
+					"strict" : false
+				},
+				{
+					"name" : "cmos_href",
+					"strict" : false
+				},
+				{
+					"name" : "cmos_vsync",
 					"strict" : false
 				},
 				{
@@ -241,14 +237,6 @@
 				},
 				{
 					"name" : "cmos_db[7]",
-					"strict" : false
-				},
-				{
-					"name" : "cmos_href",
-					"strict" : false
-				},
-				{
-					"name" : "cmos_vsync",
 					"strict" : false
 				},
 				{
