@@ -39,8 +39,18 @@ set_time_format -unit ns -decimal_places 3
 # Create Clock
 #**************************************************************
 
-create_clock -name {clk} -period 20.000 -waveform { 0.000 10.000 } 
+create_clock -name {clk} -period 20.000 [get_ports {clk}]
+create_clock -name {cmos_pclk} -period 41.667 [get_ports {cmos_pclk}]
 
+derive_pll_clocks
+derive_clock_uncertainty
+
+# Camera pixel clock is asynchronous to the FPGA system clock/PLL tree.
+# Quartus does not automatically include generated PLL clocks in the simple
+# "clk" group, so list them explicitly for the FIFO CDC paths.
+set_clock_groups -asynchronous \
+	-group [get_clocks {clk m2|m1|altpll_component|auto_generated|pll1|clk[0] m2|m1|altpll_component|auto_generated|pll1|clk[1] m2|m1|altpll_component|auto_generated|pll1|clk[2]}] \
+	-group [get_clocks {cmos_pclk}]
 
 #**************************************************************
 # Create Generated Clock

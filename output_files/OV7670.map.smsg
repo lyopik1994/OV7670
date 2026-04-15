@@ -1,2 +1,2 @@
-Warning (10268): Verilog HDL information at asyn_fifo.v(59): always construct contains both blocking and non-blocking assignments File: C:/Users/Lyopik/source/FPGA/OV7670/asyn_fifo.v Line: 59
-Warning (10268): Verilog HDL information at asyn_fifo.v(92): always construct contains both blocking and non-blocking assignments File: C:/Users/Lyopik/source/FPGA/OV7670/asyn_fifo.v Line: 92
+Warning (10268): Verilog HDL information at asyn_fifo.v(60): always construct contains both blocking and non-blocking assignments File: C:/Users/Lyopik/source/FPGA/OV7670/asyn_fifo.v Line: 60
+Warning (10268): Verilog HDL information at asyn_fifo.v(93): always construct contains both blocking and non-blocking assignments File: C:/Users/Lyopik/source/FPGA/OV7670/asyn_fifo.v Line: 93

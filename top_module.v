@@ -19,9 +19,9 @@
 	output wire[1:0] sdram_dqm, 
 	inout[15:0] sdram_dq,
 	//VGA output
-	output wire[4:0] vga_out_r,
-	output wire[5:0] vga_out_g,
-	output wire[4:0] vga_out_b,
+	output wire vga_out_r,
+	output wire vga_out_g,
+	output wire vga_out_b,
 	output wire vga_out_vs,vga_out_hs
     );
 	 

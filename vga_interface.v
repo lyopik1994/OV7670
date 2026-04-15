@@ -8,9 +8,9 @@ module vga_interface(
 	output wire clk_vga,
 	output reg rd_en,
 	//VGA output
-	output reg[4:0] vga_out_r,
-	output reg[5:0] vga_out_g,
-	output reg[4:0] vga_out_b,
+	output reg vga_out_r,
+	output reg vga_out_g,
+	output reg vga_out_b,
 	output wire vga_out_vs,vga_out_hs
     );
 	 //FSM state declarations
@@ -20,6 +20,7 @@ module vga_interface(
 					
 	 reg[1:0] state_q,state_d;
 	 wire[11:0] pixel_x,pixel_y;
+	 wire clk_out;
 	 //register operations
 	 always @(posedge clk_out,negedge rst_n) begin
 		if(!rst_n) begin
@@ -40,19 +41,20 @@ module vga_interface(
 		case(state_q)
 		  delay: if(pixel_x==1 && pixel_y==1) state_d=idle; //delay of one frame(33ms) needed to start up the camera
 			idle:  if(pixel_x==1 && pixel_y==0 && !empty_fifo) begin //wait for pixel-data coming from asyn_fifo 
-							vga_out_r=din[15:11]; 
-							vga_out_g=din[10:5];
-							vga_out_b=din[4:0];
+							// Omdazz exposes only one VGA bit per color, so use the MSB of each RGB565 channel.
+							vga_out_r=din[15];
+							vga_out_g=din[10];
+							vga_out_b=din[4];
 							rd_en=1;	
 							state_d=display;
 					end
 		display: if(pixel_x>=1 && pixel_x<=640 && pixel_y<480) begin //we will continue to read the asyn_fifo as long as current pixel coordinate is inside the visible screen(640x480) 
-						vga_out_r=din[15:11]; 
-						vga_out_g=din[10:5];
-						vga_out_b=din[4:0];
+						vga_out_r=din[15];
+						vga_out_g=din[10];
+						vga_out_b=din[4];
 						rd_en=1;	
 					end
-			idle: state_d=delay;
+			default: state_d=delay;
 		endcase
 	 end
 	 

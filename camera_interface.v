@@ -22,11 +22,7 @@
 					write_data=3,
 					digest_loop=4,
 					delay=5,
-					vsync_fedge=6,
-					byte1=7,
-					byte2=8,
-					fifo_write=9,
-					stopping=10;
+					stream=6;
 					
 	 localparam wait_init=0,
 					sccb_idle=1,
@@ -56,13 +52,16 @@
 	 reg delay_finish;
 	 reg[15:0] message[250:0];
 	 reg[7:0] message_index_q=0,message_index_d;
-	 reg[15:0] pixel_q,pixel_d;
-	 reg wr_en;
+	 reg capture_enable_q=0,capture_enable_d;
+	 reg[7:0] pixel_hi_q=0;
+	 reg byte_phase_q=0;
+	 reg wr_en_q=0;
+	 reg capture_enable_pclk_1=0,capture_enable_pclk_2=0;
 	 wire full;
 	 wire key0_tick,key1_tick,key2_tick,key3_tick;
-	 
-	 //buffer for all inputs coming from the camera
-	 reg pclk_1,pclk_2,href_1,href_2,vsync_1,vsync_2;
+	 wire capture_enable_pclk;
+	 wire[15:0] pixel_w;
+	 wire sccb_byte_done;
 
 	 
 	 initial begin //collection of all adddresses and values to be written in the camera
@@ -160,7 +159,7 @@
 			delay_q<=0;
 			start_delay_q<=0;
 			message_index_q<=0;
-			pixel_q<=0;
+			capture_enable_q<=0;
 			
 			sccb_state_q<=0;
 			addr_q<=0;
@@ -173,14 +172,8 @@
 			led_q<=led_d;
 			delay_q<=delay_d;
 			start_delay_q<=start_delay_d;
-			message_index_q<=message_index_d;			
-			pclk_1<=cmos_pclk; 
-			pclk_2<=pclk_1;
-			href_1<=cmos_href;
-			href_2<=href_1;
-			vsync_1<=cmos_vsync;
-			vsync_2<=vsync_1;
-			pixel_q<=pixel_d;
+			message_index_q<=message_index_d;
+			capture_enable_q<=capture_enable_d;
 			
 			sccb_state_q<=sccb_state_d;
 			addr_q<=addr_d;
@@ -202,8 +195,7 @@
 		delay_d=delay_q;
 		delay_finish=0;
 		message_index_d=message_index_q;
-		pixel_d=pixel_q;
-		wr_en=0;
+		capture_enable_d=capture_enable_q;
 		
 		sccb_state_d=sccb_state_q;
 		addr_d=addr_q;
@@ -239,15 +231,15 @@
 							wr_data=8'h42; //slave address of OV7670 for write
 							state_d=write_address;						
 						end
-	 write_address: if(ack==2'b11) begin 
+	 write_address: if(sccb_byte_done) begin 
 							wr_data=message[message_index_q][15:8]; //write address
 							state_d=write_data;
 						end
-		 write_data: if(ack==2'b11) begin 
+		 write_data: if(sccb_byte_done) begin 
 							wr_data=message[message_index_q][7:0]; //write data
 							state_d=digest_loop;
 						end
-	  digest_loop: if(ack==2'b11) begin //stop sccb transmission
+	  digest_loop: if(sccb_byte_done) begin //advance on the SCCB don't-care/ack phase
 							stop=1;
 							start_delay_d=1;
 							message_index_d=message_index_q+1'b1;
@@ -255,42 +247,20 @@
 						end
 			  delay: begin
 							if(message_index_q==(MSG_INDEX+1) && delay_finish) begin 
-								state_d=vsync_fedge; //if all messages are already digested, proceed to retrieving camera pixel data
+								state_d=stream; //if all messages are already digested, proceed to retrieving camera pixel data
+								capture_enable_d=1'b1;
 								led_d=4'b0110;
 							end
 							else if(state==0 && delay_finish) state_d=start_sccb; //small delay before next SCCB transmission(if all messages are not yet digested)
 						end
 			  
-			  
-
-				///////////////Begin: Retrieving Pixel Data from Camera to be Stored to SDRAM/////////////////
-				
-		vsync_fedge: if(vsync_1==0 && vsync_2==1) state_d=byte1; //vsync falling edge means new frame is incoming
-				byte1: if(pclk_1==1 && pclk_2==0 && href_1==1 && href_2==1) begin //rising edge of pclk means new pixel data(first byte of 16-bit pixel RGB565) is available at output
-								pixel_d[15:8]=cmos_db;
-								state_d=byte2;
-						 end
-						 else if(vsync_1==1 && vsync_2==1) begin
-							state_d=vsync_fedge;
-						 end
-				byte2: if(pclk_1==1 && pclk_2==0 && href_1==1 && href_2==1) begin //rising edge of pclk means new pixel data(second byte of 16-bit pixel RGB565) is available at output
-								pixel_d[7:0]=cmos_db;
-								state_d=fifo_write;
-						 end
-						 else if(vsync_1==1 && vsync_2==1) begin
-							state_d=vsync_fedge;
-						 end
-		 fifo_write: begin //write the 16-bit data to asynchronous fifo to be retrieved later by SDRAM
-								wr_en=1;
-								state_d=byte1;
-								if(full) led_d=4'b1001; //debugging led
-						 end
+				stream: capture_enable_d=1'b1;
 		default: state_d=idle;
 		endcase
 		
 		//Logic for increasing/decreasing brightness and contrast via the 4 keybuttons
 		case(sccb_state_q)
-			wait_init: if(state_q==byte1) begin //wait for initial SCCB transmission to finish
+			wait_init: if(capture_enable_q) begin //wait for initial SCCB transmission to finish
 							sccb_state_d=sccb_idle;
 							addr_d=0;
 							data_d=0;
@@ -337,15 +307,15 @@
 									led_d=0;
 								end
 						  end
-		sccb_address: if(ack==2'b11) begin 
+		sccb_address: if(sccb_byte_done) begin 
 							wr_data=addr_q; //write address
 							sccb_state_d=sccb_data;
 						end
-		  sccb_data: if(ack==2'b11) begin 
+		  sccb_data: if(sccb_byte_done) begin 
 							wr_data=data_q; //write databyte
 							sccb_state_d=sccb_stop;
 						 end
-		  sccb_stop: if(ack==2'b11) begin //stop
+		  sccb_stop: if(sccb_byte_done) begin //stop
 							stop=1;
 							sccb_state_d=sccb_idle;
 							led_d=4'b1001;
@@ -355,10 +325,46 @@
 		
 	 end
 	 
+	 //Capture pixel bytes in the camera clock domain, then cross to SDRAM through the async FIFO.
+	 always @(posedge cmos_pclk,negedge rst_n) begin
+		if(!rst_n) begin
+			pixel_hi_q<=0;
+			byte_phase_q<=0;
+			wr_en_q<=0;
+			capture_enable_pclk_1<=0;
+			capture_enable_pclk_2<=0;
+		end
+		else begin
+			capture_enable_pclk_1<=capture_enable_q;
+			capture_enable_pclk_2<=capture_enable_pclk_1;
+			wr_en_q<=0;
+			if(!capture_enable_pclk || cmos_vsync) begin
+				byte_phase_q<=0;
+			end
+			else if(cmos_href) begin
+				if(!byte_phase_q) begin
+					pixel_hi_q<=cmos_db;
+					byte_phase_q<=1'b1;
+				end
+				else begin
+					byte_phase_q<=1'b0;
+					wr_en_q<=1'b1;
+				end
+			end
+			else begin
+				byte_phase_q<=0;
+			end
+		end
+	 end
+	 
 
 	 assign cmos_pwdn=0; 
 	 assign cmos_rst_n=1;
 	 assign led=led_q;
+	 assign capture_enable_pclk=capture_enable_pclk_2;
+	 assign pixel_w={pixel_hi_q,cmos_db};
+	 // OV7670 uses SCCB, where the 9th bit on writes is a don't-care phase rather than a strict I2C ACK.
+	 assign sccb_byte_done=ack[1];
 	 
 	 //module instantiations
 	 i2c_top #(.freq(100_000)) m0
@@ -409,11 +415,11 @@
 	asyn_fifo #(.DATA_WIDTH(16),.FIFO_DEPTH_WIDTH(10)) m2 //1024x16 FIFO mem
 	(
 		.rst_n(rst_n),
-		.clk_write(clk_100),
+		.clk_write(cmos_pclk),
 		.clk_read(clk_100), //clock input from both domains
-		.write(wr_en),
+		.write(wr_en_q),
 		.read(rd_en), 
-		.data_write(pixel_q), //input FROM write clock domain
+		.data_write(pixel_w), //input FROM write clock domain
 		.data_read(dout), //output TO read clock domain
 		.full(full),
 		.empty(), //full=sync to write domain clk , empty=sync to read domain clk

@@ -18,15 +18,19 @@ module sdram_interface(
 	output wire[1:0] sdram_dqm, 
 	inout[15:0] sdram_dq
     );
+	 localparam integer PAGE_WORDS = 256;
+	 localparam integer FRAME_PAGES = 1200; //640x480x16b / 256 words-per-page
+	 localparam integer VGA_REFILL_WATERMARK = 256;
+	 
 	 //FSM state declarations
 	 localparam idle=0,
 					burst_op=1;
 					
 	 reg state_q=0,state_d;	 
-	 reg[14:0] wr_addr_q=0,wr_addr_d;
-	 reg[14:0] rd_addr_q=0,rd_addr_d;
+	 reg[13:0] wr_addr_q=0,wr_addr_d;
+	 reg[13:0] rd_addr_q=0,rd_addr_d;
 	 reg rw,rw_en;
-	 reg[14:0] f_addr;
+	 reg[13:0] f_addr;
 	 wire[15:0] s2f_data;
 	 wire s2f_data_valid;
 	 wire ready;
@@ -58,7 +62,7 @@ module sdram_interface(
 		rw_en=0;
 		
 		case(state_q)
-			    idle: if(data_count_r>512 && ready) begin //wait for the first 512 pixel-data to fill the asyn_fifo then burst-write it to sdram
+			    idle: if(data_count_r>=PAGE_WORDS && ready) begin //wait for one HY57 page (256 words) before the first burst write
 							rw_en=1;
 							rw=0;
 							wr_addr_d=1;
@@ -66,16 +70,16 @@ module sdram_interface(
 							state_d=burst_op;
 						 end
 			burst_op: if(ready) begin //choose whether to read the asyn_fifo of camera OR write to asyn_fifo of VGA
-								if(data_count_r>512) begin //asyn_fifo of camera is filled to 512 thus we can now burst-write(full-page has 512 data) it to SDRAM 
+								if(data_count_r>=PAGE_WORDS) begin //HY57 full-page burst is 256 words
 									rw_en=1;
 									rw=0;
-									wr_addr_d=(wr_addr_q==599)? 0:wr_addr_q+1'b1; //One frame(640x480) fills the addresses 0-to-599
+									wr_addr_d=(wr_addr_q==(FRAME_PAGES-1))? 0:wr_addr_q+1'b1;
 									f_addr=wr_addr_q;
 								end
-								else if(data_count_w<250) begin //asyn_fifo of VGA has only 250 pixel data left, we will now fill it by another 512 pixel data via burst reading the sdram
+								else if(data_count_w<VGA_REFILL_WATERMARK) begin //refill VGA fifo with another 256-word page
 									rw_en=1;
 									rw=1;
-									rd_addr_d=(rd_addr_q==599)? 0:rd_addr_q+1'b1;
+									rd_addr_d=(rd_addr_q==(FRAME_PAGES-1))? 0:rd_addr_q+1'b1;
 									f_addr=rd_addr_q;
 								end
 						 end
@@ -86,11 +90,11 @@ module sdram_interface(
 	 //module instantiations
 	 sdram_controller m0(
 		//fpga to controller
-		.clk(clk), //clk=165MHz
+		.clk(clk), //clk=100MHz
 		.rst_n(rst_n),  
 		.rw(rw), // 1:read , 0:write
 		.rw_en(rw_en), //must be asserted before read/write
-		.f_addr(f_addr), //14:2=row(13)  , 1:0=bank(2) , no need for column address since full page mode will always start from zero and end with 511 words
+		.f_addr(f_addr), //13:2=row(12), 1:0=bank(2), burst always starts at column 0
 		.f2s_data(f2s_data), //fpga-to-sdram data
 		.s2f_data(s2f_data), //sdram to fpga data
 		.s2f_data_valid(s2f_data_valid),  //asserts while  burst-reading(data is available at output UNTIL the next rising edge)

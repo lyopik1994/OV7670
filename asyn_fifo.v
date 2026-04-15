@@ -49,7 +49,8 @@ module asyn_fifo
 	 reg[FIFO_DEPTH_WIDTH:0] r_grey_sync; //grey counter for the read pointer synchronized to write clock
 	 
 	 wire we;
-	 reg[3:0] i; //log_2(FIFO_DEPTH_WIDTH)
+	 integer i;
+	 integer j;
 	 
 	 assign w_grey=w_ptr_q^(w_ptr_q>>1); //binary to grey code conversion for current write pointer
 	 assign w_grey_nxt=(w_ptr_q+1'b1)^((w_ptr_q+1'b1)>>1);  //next grey code
@@ -99,8 +100,8 @@ module asyn_fifo
 			if(read && !empty) empty <= r_grey_nxt==w_grey_sync;//empty condition
 			else empty <= r_grey==w_grey_sync; 
 			
-			for(i=0;i<=FIFO_DEPTH_WIDTH;i=i+1) w_ptr_sync[i]=^(w_grey_sync>>i); //grey code to binary converter
-			data_count_r = (w_ptr_q>=r_ptr_sync)? (w_ptr_q-r_ptr_sync):(FIFO_DEPTH-r_ptr_sync+w_ptr_q); //compares read pointer to sync write pointer to generate data_count
+			for(j=0;j<=FIFO_DEPTH_WIDTH;j=j+1) w_ptr_sync[j]=^(w_grey_sync>>j); //grey code to binary converter
+			data_count_r <= (w_ptr_sync>=r_ptr_q)? (w_ptr_sync-r_ptr_q):(FIFO_DEPTH-r_ptr_q+w_ptr_sync); //compares synced write pointer to read pointer to generate data_count
 		end
 	 end
 	 ////////////////////////////////////////////////////////////////////////
