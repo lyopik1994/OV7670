@@ -32,12 +32,12 @@ SUBDESIGN alt_synch_pipe_9pl
 	q[10..0]	:	output;
 ) 
 VARIABLE 
-	dffpipe13 : dffpipe_qe9;
+	dffpipe15 : dffpipe_qe9;
 
 BEGIN 
-	dffpipe13.clock = clock;
-	dffpipe13.clrn = clrn;
-	dffpipe13.d[] = d[];
-	q[] = dffpipe13.q[];
+	dffpipe15.clock = clock;
+	dffpipe15.clrn = clrn;
+	dffpipe15.d[] = d[];
+	q[] = dffpipe15.q[];
 END;
 --VALID FILE

@@ -1,4 +1,4 @@
---sld_ela_trigger DATA_BITS=19 INVERSION_MASK=00000000 INVERSION_MASK_LENGTH=1 LEVEL_NAMES="sld_reserved_OV7670_auto_signaltap_0_1_87a9," POWER_UP_TRIGGER=0 TRIGGER_LEVEL=1 acq_clk data_in reset_all setup_bit_in setup_bit_out setup_ena tck trigger_level_match_out
+--sld_ela_trigger DATA_BITS=75 INVERSION_MASK=00000000 INVERSION_MASK_LENGTH=1 LEVEL_NAMES="sld_reserved_OV7670_auto_signaltap_0_1_288e," POWER_UP_TRIGGER=0 TRIGGER_LEVEL=1 acq_clk data_in reset_all setup_bit_in setup_bit_out setup_ena tck trigger_level_match_out
 --VERSION_BEGIN 22.1 cbx_mgl 2022:10:25:15:36:55:SC cbx_sld_ela_trigger 2022:10:25:15:36:38:SC  VERSION_END
 
 
@@ -18,15 +18,15 @@
 --  https://fpgasoftware.intel.com/eula.
 
 
-FUNCTION sld_reserved_OV7670_auto_signaltap_0_1_87a9 (acq_clk, data_in[18..0], reset_all, setup_bit_in, setup_ena, tck)
+FUNCTION sld_reserved_OV7670_auto_signaltap_0_1_288e (acq_clk, data_in[74..0], reset_all, setup_bit_in, setup_ena, tck)
 WITH ( DATA_BITS, SYNC_ENABLED, TRIGGER_LEVEL)
 RETURNS ( setup_bit_out, trigger);
 
---synthesis_resources = sld_reserved_OV7670_auto_signaltap_0_1_87a9 1 
+--synthesis_resources = sld_reserved_OV7670_auto_signaltap_0_1_288e 1 
 SUBDESIGN sld_ela_trigger_ado
 ( 
 	acq_clk	:	input;
-	data_in[18..0]	:	input;
+	data_in[74..0]	:	input;
 	reset_all	:	input;
 	setup_bit_in	:	input;
 	setup_bit_out	:	output;
@@ -35,9 +35,9 @@ SUBDESIGN sld_ela_trigger_ado
 	trigger_level_match_out[0..0]	:	output;
 ) 
 VARIABLE 
-	mgl_prim1 : sld_reserved_OV7670_auto_signaltap_0_1_87a9
+	mgl_prim1 : sld_reserved_OV7670_auto_signaltap_0_1_288e
 		WITH (
-			DATA_BITS = 19,
+			DATA_BITS = 75,
 			SYNC_ENABLED = 0,
 			TRIGGER_LEVEL = 1
 		);

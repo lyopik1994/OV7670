@@ -26,6 +26,7 @@ module sdram_interface(
 	localparam integer RAW_BANK0_BASE = 0;
 	localparam integer RAW_BANK1_BASE = FRAME_PAGES;
 	localparam integer SOBEL_BASE = FRAME_PAGES * 2;
+	localparam integer VGA_CRITICAL_WATERMARK = 128;
 	localparam integer VGA_REFILL_WATERMARK = 256;
 
 	localparam idle = 1'b0,
@@ -50,6 +51,7 @@ module sdram_interface(
 	reg raw_display_bank_q=1'b0,raw_display_bank_d;
 	reg raw_ready_bank_q=1'b0,raw_ready_bank_d;
 	reg raw_ready_pending_q=1'b0,raw_ready_pending_d;
+	reg prefer_sobel_q=1'b0,prefer_sobel_d;
 
 	reg raw_align_seen_frame_q=1'b0,raw_align_seen_frame_d;
 	reg raw_aligned_q=1'b0,raw_aligned_d;
@@ -69,9 +71,13 @@ module sdram_interface(
 	wire display_use_sobel;
 	wire camera_frame_edge;
 	wire drain_camera_fifo;
+	wire raw_page_ready;
+	wire sobel_page_ready;
 
 	assign camera_frame_edge = camera_frame_sync_q ^ camera_frame_sync_prev_q;
 	assign display_use_sobel = sobel && sobel_frame_valid_q;
+	assign raw_page_ready = (data_count_camera_fifo >= PAGE_WORDS);
+	assign sobel_page_ready = (sobel_data_count >= PAGE_WORDS);
 
 	assign rd_camera_capture = controller_f2s_data_valid && (op_q == OP_RAW);
 	assign drain_camera_fifo = !raw_aligned_q && (data_count_camera_fifo != 10'd0);
@@ -92,6 +98,7 @@ module sdram_interface(
 			raw_display_bank_q<=1'b0;
 			raw_ready_bank_q<=1'b0;
 			raw_ready_pending_q<=1'b0;
+			prefer_sobel_q<=1'b0;
 			raw_align_seen_frame_q<=1'b0;
 			raw_aligned_q<=1'b0;
 			camera_frame_meta_q<=1'b0;
@@ -110,6 +117,7 @@ module sdram_interface(
 			raw_display_bank_q<=raw_display_bank_d;
 			raw_ready_bank_q<=raw_ready_bank_d;
 			raw_ready_pending_q<=raw_ready_pending_d;
+			prefer_sobel_q<=prefer_sobel_d;
 			raw_align_seen_frame_q<=raw_align_seen_frame_d;
 			raw_aligned_q<=raw_aligned_d;
 			camera_frame_meta_q<=camera_frame_toggle;
@@ -130,6 +138,7 @@ module sdram_interface(
 		raw_display_bank_d=raw_display_bank_q;
 		raw_ready_bank_d=raw_ready_bank_q;
 		raw_ready_pending_d=raw_ready_pending_q;
+		prefer_sobel_d=prefer_sobel_q;
 		raw_align_seen_frame_d=raw_align_seen_frame_q;
 		raw_aligned_d=raw_aligned_q;
 		f_addr=14'd0;
@@ -146,6 +155,7 @@ module sdram_interface(
 				raw_display_bank_d=1'b0;
 				raw_ready_bank_d=1'b0;
 				raw_ready_pending_d=1'b0;
+				prefer_sobel_d=1'b0;
 				rd_page_d=11'd0;
 			end
 		end
@@ -153,11 +163,25 @@ module sdram_interface(
 			case(state_q)
 				idle: begin
 					if(ready) begin
-						if(data_count_camera_fifo >= PAGE_WORDS) begin
+						if(raw_frame_valid_q && (data_count_w < VGA_CRITICAL_WATERMARK)) begin
+							rw_en=1'b1;
+							rw=1'b1;
+							f_addr=(display_use_sobel ? SOBEL_BASE : (raw_display_bank_q ? RAW_BANK1_BASE : RAW_BANK0_BASE)) + rd_page_q;
+							op_d=OP_READ;
+							state_d=burst_op;
+						end
+						else if(raw_page_ready && (!prefer_sobel_q || !sobel_page_ready)) begin
 							rw_en=1'b1;
 							rw=1'b0;
 							f_addr=(raw_capture_bank_q ? RAW_BANK1_BASE : RAW_BANK0_BASE) + raw_page_q;
 							op_d=OP_RAW;
+							state_d=burst_op;
+						end
+						else if(sobel_page_ready) begin
+							rw_en=1'b1;
+							rw=1'b0;
+							f_addr=SOBEL_BASE + sobel_page_q;
+							op_d=OP_SOBEL;
 							state_d=burst_op;
 						end
 						else if(raw_frame_valid_q && (data_count_w < VGA_REFILL_WATERMARK)) begin
@@ -167,11 +191,11 @@ module sdram_interface(
 							op_d=OP_READ;
 							state_d=burst_op;
 						end
-						else if(sobel_data_count >= PAGE_WORDS) begin
+						else if(raw_page_ready) begin
 							rw_en=1'b1;
 							rw=1'b0;
-							f_addr=SOBEL_BASE + sobel_page_q;
-							op_d=OP_SOBEL;
+							f_addr=(raw_capture_bank_q ? RAW_BANK1_BASE : RAW_BANK0_BASE) + raw_page_q;
+							op_d=OP_RAW;
 							state_d=burst_op;
 						end
 					end
@@ -196,6 +220,7 @@ module sdram_interface(
 							end
 
 							OP_RAW: begin
+								prefer_sobel_d=1'b1;
 								if(raw_page_q == (FRAME_PAGES-1)) begin
 									raw_page_d=11'd0;
 									if(!raw_frame_valid_q) begin
@@ -214,6 +239,7 @@ module sdram_interface(
 							end
 
 							OP_SOBEL: begin
+								prefer_sobel_d=1'b0;
 								if(sobel_page_q == (FRAME_PAGES-1)) begin
 									sobel_page_d=11'd0;
 									sobel_frame_valid_d=1'b1;

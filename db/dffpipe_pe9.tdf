@@ -30,20 +30,20 @@ SUBDESIGN dffpipe_pe9
 	q[10..0]	:	output;
 ) 
 VARIABLE 
-	dffe12a[10..0] : dffe;
+	dffe14a[10..0] : dffe;
 	ena	: NODE;
 	prn	: NODE;
 	sclr	: NODE;
 
 BEGIN 
-	dffe12a[].clk = clock;
-	dffe12a[].clrn = clrn;
-	dffe12a[].d = (d[] & (! sclr));
-	dffe12a[].ena = ena;
-	dffe12a[].prn = prn;
+	dffe14a[].clk = clock;
+	dffe14a[].clrn = clrn;
+	dffe14a[].d = (d[] & (! sclr));
+	dffe14a[].ena = ena;
+	dffe14a[].prn = prn;
 	ena = VCC;
 	prn = VCC;
-	q[] = dffe12a[].q;
+	q[] = dffe14a[].q;
 	sclr = GND;
 END;
 --VALID FILE

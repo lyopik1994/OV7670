@@ -1,4 +1,4 @@
---lpm_counter CBX_DECLARE_ALL_CONNECTED_PORTS="OFF" DEVICE_FAMILY="Cyclone IV E" lpm_modulus=72 lpm_port_updown="PORT_CONNECTIVITY" lpm_width=7 clock q sclr CARRY_CHAIN="MANUAL" CARRY_CHAIN_LENGTH=48
+--lpm_counter CBX_DECLARE_ALL_CONNECTED_PORTS="OFF" DEVICE_FAMILY="Cyclone IV E" lpm_modulus=75 lpm_port_updown="PORT_CONNECTIVITY" lpm_width=7 clock q sclr CARRY_CHAIN="MANUAL" CARRY_CHAIN_LENGTH=48
 --VERSION_BEGIN 22.1 cbx_cycloneii 2022:10:25:15:36:38:SC cbx_lpm_add_sub 2022:10:25:15:36:38:SC cbx_lpm_compare 2022:10:25:15:36:38:SC cbx_lpm_counter 2022:10:25:15:36:38:SC cbx_lpm_decode 2022:10:25:15:36:36:SC cbx_mgl 2022:10:25:15:36:55:SC cbx_nadder 2022:10:25:15:36:38:SC cbx_stratix 2022:10:25:15:36:38:SC cbx_stratixii 2022:10:25:15:36:38:SC  VERSION_END
 
 
@@ -105,7 +105,7 @@ BEGIN
 	cout_actual = (counter_comb_bita[6].cout # (time_to_clear & updown_dir));
 	data[] = GND;
 	external_cin = B"1";
-	modulus_bus[] = B"1000111";
+	modulus_bus[] = B"1001010";
 	modulus_trigger = cout_actual;
 	q[] = safe_q[];
 	s_val[] = B"1111111";

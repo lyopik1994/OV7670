@@ -1,5 +1,5 @@
 Flow report for OV7670
-Thu Apr 16 01:55:13 2026
+Thu Apr 16 02:38:46 2026
 Quartus Prime Version 22.1std.0 Build 915 10/25/2022 SC Lite Edition
 
 
@@ -41,17 +41,17 @@ https://fpgasoftware.intel.com/eula.
 +-------------------------------------------------------------------------------------+
 ; Flow Summary                                                                        ;
 +------------------------------------+------------------------------------------------+
-; Flow Status                        ; Successful - Thu Apr 16 01:55:13 2026          ;
+; Flow Status                        ; Successful - Thu Apr 16 02:38:46 2026          ;
 ; Quartus Prime Version              ; 22.1std.0 Build 915 10/25/2022 SC Lite Edition ;
 ; Revision Name                      ; OV7670                                         ;
 ; Top-level Entity Name              ; top_module                                     ;
 ; Family                             ; Cyclone IV E                                   ;
 ; Device                             ; EP4CE6E22C8                                    ;
 ; Timing Models                      ; Final                                          ;
-; Total logic elements               ; 3,219 / 6,272 ( 51 % )                         ;
-;     Total combinational functions  ; 2,203 / 6,272 ( 35 % )                         ;
-;     Dedicated logic registers      ; 2,284 / 6,272 ( 36 % )                         ;
-; Total registers                    ; 2286                                           ;
+; Total logic elements               ; 3,250 / 6,272 ( 52 % )                         ;
+;     Total combinational functions  ; 2,214 / 6,272 ( 35 % )                         ;
+;     Dedicated logic registers      ; 2,286 / 6,272 ( 36 % )                         ;
+; Total registers                    ; 2288                                           ;
 ; Total pins                         ; 69 / 92 ( 75 % )                               ;
 ; Total virtual pins                 ; 0                                              ;
 ; Total memory bits                  ; 81,280 / 276,480 ( 29 % )                      ;
@@ -65,7 +65,7 @@ https://fpgasoftware.intel.com/eula.
 +-------------------+---------------------+
 ; Option            ; Setting             ;
 +-------------------+---------------------+
-; Start date & time ; 04/16/2026 01:54:35 ;
+; Start date & time ; 04/16/2026 02:38:08 ;
 ; Main task         ; Compilation         ;
 ; Revision Name     ; OV7670              ;
 +-------------------+---------------------+
@@ -76,7 +76,7 @@ https://fpgasoftware.intel.com/eula.
 +-------------------------------------+--------------------------------------------------------------------------+---------------+-------------+-----------------------------------+
 ; Assignment Name                     ; Value                                                                    ; Default Value ; Entity Name ; Section Id                        ;
 +-------------------------------------+--------------------------------------------------------------------------+---------------+-------------+-----------------------------------+
-; COMPILER_SIGNATURE_ID               ; 18691163869837.177629367516776                                           ; --            ; --          ; --                                ;
+; COMPILER_SIGNATURE_ID               ; 18691163869837.177629628851172                                           ; --            ; --          ; --                                ;
 ; EDA_GENERATE_FUNCTIONAL_NETLIST     ; Off                                                                      ; --            ; --          ; eda_board_design_timing           ;
 ; EDA_GENERATE_FUNCTIONAL_NETLIST     ; Off                                                                      ; --            ; --          ; eda_board_design_boundary_scan    ;
 ; EDA_GENERATE_FUNCTIONAL_NETLIST     ; Off                                                                      ; --            ; --          ; eda_board_design_signal_integrity ;
@@ -150,9 +150,9 @@ https://fpgasoftware.intel.com/eula.
 ; Analysis & Synthesis ; 00:00:18     ; 1.0                     ; 5027 MB             ; 00:00:31                           ;
 ; Fitter               ; 00:00:10     ; 1.4                     ; 6574 MB             ; 00:00:20                           ;
 ; Assembler            ; 00:00:01     ; 1.0                     ; 4755 MB             ; 00:00:01                           ;
-; Timing Analyzer      ; 00:00:03     ; 1.4                     ; 5000 MB             ; 00:00:02                           ;
+; Timing Analyzer      ; 00:00:02     ; 1.4                     ; 5000 MB             ; 00:00:02                           ;
 ; EDA Netlist Writer   ; 00:00:01     ; 1.0                     ; 4698 MB             ; 00:00:01                           ;
-; Total                ; 00:00:33     ; --                      ; --                  ; 00:00:55                           ;
+; Total                ; 00:00:32     ; --                      ; --                  ; 00:00:55                           ;
 +----------------------+--------------+-------------------------+---------------------+------------------------------------+
 
 

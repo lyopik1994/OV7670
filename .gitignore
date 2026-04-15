@@ -1,0 +1,29 @@
+# Quartus generated databases and temporary work directories
+db/
+incremental_db/
+greybox_tmp/
+.qsys_edit/
+
+# Temporary comparison workspace
+_tmp_sobel_repo/
+
+# IDE/session state
+*.qws
+
+# Generated simulation outputs
+simulation/modelsim/*.vo
+simulation/modelsim/*.xrf
+simulation/modelsim/*.sft
+
+# Generated Quartus reports and byproducts
+output_files/*.rpt
+output_files/*.summary
+output_files/*.smsg
+output_files/*.jdi
+output_files/*.pin
+output_files/*.sld
+output_files/*.done
+output_files/*.cdf
+
+# IP generation reports
+*.ipregen.rpt

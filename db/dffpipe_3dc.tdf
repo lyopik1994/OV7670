@@ -30,26 +30,26 @@ SUBDESIGN dffpipe_3dc
 	q[0..0]	:	output;
 ) 
 VARIABLE 
-	dffe5a[0..0] : dffe;
-	dffe6a[0..0] : dffe;
+	dffe12a[0..0] : dffe;
+	dffe13a[0..0] : dffe;
 	ena	: NODE;
 	prn	: NODE;
 	sclr	: NODE;
 
 BEGIN 
-	dffe5a[].clk = clock;
-	dffe5a[].clrn = clrn;
-	dffe5a[].d = (d[] & (! sclr));
-	dffe5a[].ena = ena;
-	dffe5a[].prn = prn;
-	dffe6a[].clk = clock;
-	dffe6a[].clrn = clrn;
-	dffe6a[].d = (dffe5a[].q & (! sclr));
-	dffe6a[].ena = ena;
-	dffe6a[].prn = prn;
+	dffe12a[].clk = clock;
+	dffe12a[].clrn = clrn;
+	dffe12a[].d = (d[] & (! sclr));
+	dffe12a[].ena = ena;
+	dffe12a[].prn = prn;
+	dffe13a[].clk = clock;
+	dffe13a[].clrn = clrn;
+	dffe13a[].d = (dffe12a[].q & (! sclr));
+	dffe13a[].ena = ena;
+	dffe13a[].prn = prn;
 	ena = VCC;
 	prn = VCC;
-	q[] = dffe6a[].q;
+	q[] = dffe13a[].q;
 	sclr = GND;
 END;
 --VALID FILE

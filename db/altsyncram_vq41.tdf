@@ -38,7 +38,7 @@ SUBDESIGN altsyncram_vq41
 	wren_a	:	input;
 ) 
 VARIABLE 
-	ram_block5a0 : cycloneive_ram_block
+	ram_block11a0 : cycloneive_ram_block
 		WITH (
 			CLK0_CORE_CLOCK_ENABLE = "ena0",
 			CLK0_INPUT_CLOCK_ENABLE = "none",
@@ -68,7 +68,7 @@ VARIABLE
 			PORT_B_READ_ENABLE_CLOCK = "clock1",
 			RAM_BLOCK_TYPE = "AUTO"
 		);
-	ram_block5a1 : cycloneive_ram_block
+	ram_block11a1 : cycloneive_ram_block
 		WITH (
 			CLK0_CORE_CLOCK_ENABLE = "ena0",
 			CLK0_INPUT_CLOCK_ENABLE = "none",
@@ -98,7 +98,7 @@ VARIABLE
 			PORT_B_READ_ENABLE_CLOCK = "clock1",
 			RAM_BLOCK_TYPE = "AUTO"
 		);
-	ram_block5a2 : cycloneive_ram_block
+	ram_block11a2 : cycloneive_ram_block
 		WITH (
 			CLK0_CORE_CLOCK_ENABLE = "ena0",
 			CLK0_INPUT_CLOCK_ENABLE = "none",
@@ -128,7 +128,7 @@ VARIABLE
 			PORT_B_READ_ENABLE_CLOCK = "clock1",
 			RAM_BLOCK_TYPE = "AUTO"
 		);
-	ram_block5a3 : cycloneive_ram_block
+	ram_block11a3 : cycloneive_ram_block
 		WITH (
 			CLK0_CORE_CLOCK_ENABLE = "ena0",
 			CLK0_INPUT_CLOCK_ENABLE = "none",
@@ -158,7 +158,7 @@ VARIABLE
 			PORT_B_READ_ENABLE_CLOCK = "clock1",
 			RAM_BLOCK_TYPE = "AUTO"
 		);
-	ram_block5a4 : cycloneive_ram_block
+	ram_block11a4 : cycloneive_ram_block
 		WITH (
 			CLK0_CORE_CLOCK_ENABLE = "ena0",
 			CLK0_INPUT_CLOCK_ENABLE = "none",
@@ -188,7 +188,7 @@ VARIABLE
 			PORT_B_READ_ENABLE_CLOCK = "clock1",
 			RAM_BLOCK_TYPE = "AUTO"
 		);
-	ram_block5a5 : cycloneive_ram_block
+	ram_block11a5 : cycloneive_ram_block
 		WITH (
 			CLK0_CORE_CLOCK_ENABLE = "ena0",
 			CLK0_INPUT_CLOCK_ENABLE = "none",
@@ -218,7 +218,7 @@ VARIABLE
 			PORT_B_READ_ENABLE_CLOCK = "clock1",
 			RAM_BLOCK_TYPE = "AUTO"
 		);
-	ram_block5a6 : cycloneive_ram_block
+	ram_block11a6 : cycloneive_ram_block
 		WITH (
 			CLK0_CORE_CLOCK_ENABLE = "ena0",
 			CLK0_INPUT_CLOCK_ENABLE = "none",
@@ -248,7 +248,7 @@ VARIABLE
 			PORT_B_READ_ENABLE_CLOCK = "clock1",
 			RAM_BLOCK_TYPE = "AUTO"
 		);
-	ram_block5a7 : cycloneive_ram_block
+	ram_block11a7 : cycloneive_ram_block
 		WITH (
 			CLK0_CORE_CLOCK_ENABLE = "ena0",
 			CLK0_INPUT_CLOCK_ENABLE = "none",
@@ -278,7 +278,7 @@ VARIABLE
 			PORT_B_READ_ENABLE_CLOCK = "clock1",
 			RAM_BLOCK_TYPE = "AUTO"
 		);
-	ram_block5a8 : cycloneive_ram_block
+	ram_block11a8 : cycloneive_ram_block
 		WITH (
 			CLK0_CORE_CLOCK_ENABLE = "ena0",
 			CLK0_INPUT_CLOCK_ENABLE = "none",
@@ -308,7 +308,7 @@ VARIABLE
 			PORT_B_READ_ENABLE_CLOCK = "clock1",
 			RAM_BLOCK_TYPE = "AUTO"
 		);
-	ram_block5a9 : cycloneive_ram_block
+	ram_block11a9 : cycloneive_ram_block
 		WITH (
 			CLK0_CORE_CLOCK_ENABLE = "ena0",
 			CLK0_INPUT_CLOCK_ENABLE = "none",
@@ -338,7 +338,7 @@ VARIABLE
 			PORT_B_READ_ENABLE_CLOCK = "clock1",
 			RAM_BLOCK_TYPE = "AUTO"
 		);
-	ram_block5a10 : cycloneive_ram_block
+	ram_block11a10 : cycloneive_ram_block
 		WITH (
 			CLK0_CORE_CLOCK_ENABLE = "ena0",
 			CLK0_INPUT_CLOCK_ENABLE = "none",
@@ -368,7 +368,7 @@ VARIABLE
 			PORT_B_READ_ENABLE_CLOCK = "clock1",
 			RAM_BLOCK_TYPE = "AUTO"
 		);
-	ram_block5a11 : cycloneive_ram_block
+	ram_block11a11 : cycloneive_ram_block
 		WITH (
 			CLK0_CORE_CLOCK_ENABLE = "ena0",
 			CLK0_INPUT_CLOCK_ENABLE = "none",
@@ -398,7 +398,7 @@ VARIABLE
 			PORT_B_READ_ENABLE_CLOCK = "clock1",
 			RAM_BLOCK_TYPE = "AUTO"
 		);
-	ram_block5a12 : cycloneive_ram_block
+	ram_block11a12 : cycloneive_ram_block
 		WITH (
 			CLK0_CORE_CLOCK_ENABLE = "ena0",
 			CLK0_INPUT_CLOCK_ENABLE = "none",
@@ -428,7 +428,7 @@ VARIABLE
 			PORT_B_READ_ENABLE_CLOCK = "clock1",
 			RAM_BLOCK_TYPE = "AUTO"
 		);
-	ram_block5a13 : cycloneive_ram_block
+	ram_block11a13 : cycloneive_ram_block
 		WITH (
 			CLK0_CORE_CLOCK_ENABLE = "ena0",
 			CLK0_INPUT_CLOCK_ENABLE = "none",
@@ -458,7 +458,7 @@ VARIABLE
 			PORT_B_READ_ENABLE_CLOCK = "clock1",
 			RAM_BLOCK_TYPE = "AUTO"
 		);
-	ram_block5a14 : cycloneive_ram_block
+	ram_block11a14 : cycloneive_ram_block
 		WITH (
 			CLK0_CORE_CLOCK_ENABLE = "ena0",
 			CLK0_INPUT_CLOCK_ENABLE = "none",
@@ -488,7 +488,7 @@ VARIABLE
 			PORT_B_READ_ENABLE_CLOCK = "clock1",
 			RAM_BLOCK_TYPE = "AUTO"
 		);
-	ram_block5a15 : cycloneive_ram_block
+	ram_block11a15 : cycloneive_ram_block
 		WITH (
 			CLK0_CORE_CLOCK_ENABLE = "ena0",
 			CLK0_INPUT_CLOCK_ENABLE = "none",
@@ -522,33 +522,33 @@ VARIABLE
 	address_b_wire[9..0]	: WIRE;
 
 BEGIN 
-	ram_block5a[15..0].clk0 = clock0;
-	ram_block5a[15..0].clk1 = clock1;
-	ram_block5a[15..0].clr1 = aclr1;
-	ram_block5a[15..0].ena0 = wren_a;
-	ram_block5a[15..0].portaaddr[] = ( address_a_wire[9..0]);
-	ram_block5a[0].portadatain[] = ( data_a[0..0]);
-	ram_block5a[1].portadatain[] = ( data_a[1..1]);
-	ram_block5a[2].portadatain[] = ( data_a[2..2]);
-	ram_block5a[3].portadatain[] = ( data_a[3..3]);
-	ram_block5a[4].portadatain[] = ( data_a[4..4]);
-	ram_block5a[5].portadatain[] = ( data_a[5..5]);
-	ram_block5a[6].portadatain[] = ( data_a[6..6]);
-	ram_block5a[7].portadatain[] = ( data_a[7..7]);
-	ram_block5a[8].portadatain[] = ( data_a[8..8]);
-	ram_block5a[9].portadatain[] = ( data_a[9..9]);
-	ram_block5a[10].portadatain[] = ( data_a[10..10]);
-	ram_block5a[11].portadatain[] = ( data_a[11..11]);
-	ram_block5a[12].portadatain[] = ( data_a[12..12]);
-	ram_block5a[13].portadatain[] = ( data_a[13..13]);
-	ram_block5a[14].portadatain[] = ( data_a[14..14]);
-	ram_block5a[15].portadatain[] = ( data_a[15..15]);
-	ram_block5a[15..0].portawe = wren_a;
-	ram_block5a[15..0].portbaddr[] = ( address_b_wire[9..0]);
-	ram_block5a[15..0].portbaddrstall = addressstall_b;
-	ram_block5a[15..0].portbre = B"1111111111111111";
+	ram_block11a[15..0].clk0 = clock0;
+	ram_block11a[15..0].clk1 = clock1;
+	ram_block11a[15..0].clr1 = aclr1;
+	ram_block11a[15..0].ena0 = wren_a;
+	ram_block11a[15..0].portaaddr[] = ( address_a_wire[9..0]);
+	ram_block11a[0].portadatain[] = ( data_a[0..0]);
+	ram_block11a[1].portadatain[] = ( data_a[1..1]);
+	ram_block11a[2].portadatain[] = ( data_a[2..2]);
+	ram_block11a[3].portadatain[] = ( data_a[3..3]);
+	ram_block11a[4].portadatain[] = ( data_a[4..4]);
+	ram_block11a[5].portadatain[] = ( data_a[5..5]);
+	ram_block11a[6].portadatain[] = ( data_a[6..6]);
+	ram_block11a[7].portadatain[] = ( data_a[7..7]);
+	ram_block11a[8].portadatain[] = ( data_a[8..8]);
+	ram_block11a[9].portadatain[] = ( data_a[9..9]);
+	ram_block11a[10].portadatain[] = ( data_a[10..10]);
+	ram_block11a[11].portadatain[] = ( data_a[11..11]);
+	ram_block11a[12].portadatain[] = ( data_a[12..12]);
+	ram_block11a[13].portadatain[] = ( data_a[13..13]);
+	ram_block11a[14].portadatain[] = ( data_a[14..14]);
+	ram_block11a[15].portadatain[] = ( data_a[15..15]);
+	ram_block11a[15..0].portawe = wren_a;
+	ram_block11a[15..0].portbaddr[] = ( address_b_wire[9..0]);
+	ram_block11a[15..0].portbaddrstall = addressstall_b;
+	ram_block11a[15..0].portbre = B"1111111111111111";
 	address_a_wire[] = address_a[];
 	address_b_wire[] = address_b[];
-	q_b[] = ( ram_block5a[15..0].portbdataout[0..0]);
+	q_b[] = ( ram_block11a[15..0].portbdataout[0..0]);
 END;
 --VALID FILE

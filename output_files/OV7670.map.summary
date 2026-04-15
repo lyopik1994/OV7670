@@ -1,12 +1,12 @@
-Analysis & Synthesis Status : Successful - Thu Apr 16 01:54:54 2026
+Analysis & Synthesis Status : Successful - Thu Apr 16 02:38:27 2026
 Quartus Prime Version : 22.1std.0 Build 915 10/25/2022 SC Lite Edition
 Revision Name : OV7670
 Top-level Entity Name : top_module
 Family : Cyclone IV E
-Total logic elements : 3,561
-    Total combinational functions : 2,194
-    Dedicated logic registers : 2,284
-Total registers : 2286
+Total logic elements : 3,572
+    Total combinational functions : 2,205
+    Dedicated logic registers : 2,286
+Total registers : 2288
 Total pins : 69
 Total virtual pins : 0
 Total memory bits : 81,280
