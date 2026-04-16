@@ -193,7 +193,7 @@ module top_module(
 	);
 
 
-	dcm_133MHz	m6 (
+	dcm_100MHz	m6 (
 	.inclk0 ( clk ),
 	.c0 ( clk_sdram )
 	);

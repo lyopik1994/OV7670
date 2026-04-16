@@ -2,7 +2,7 @@
 
 module sdram_controller(
 	//fpga to controller
-	input wire clk,rst_n, //clk=100MHz for HY57V641620 on Omdazz board
+	input wire clk,rst_n, //clk=100MHz for HY57V641620
 	input wire rw, //1:read , 0:write
 	input wire rw_en, //pulse high in idle state to start a burst operation
 	input wire[13:0] f_addr, //13:2=row(12) , 1:0=bank(2)
@@ -26,7 +26,7 @@ module sdram_controller(
 	localparam integer POWERUP_DELAY_CYCLES = 16'd20000;   //200us @ 100MHz
 	localparam integer REFRESH_INTERVAL_CYCLES = 11'd1562; //15.625us @ 100MHz
 
-	//minimum timing specs in 100MHz clock cycles (10ns)
+	//minimum timing specs in 100MHz clock cycles
 	localparam integer t_RP  = 16'd2; //20ns precharge
 	localparam integer t_RC  = 16'd7; //66ns refresh to refresh / active to active
 	localparam integer t_MRD = 16'd2; //2 cycles mode register set
